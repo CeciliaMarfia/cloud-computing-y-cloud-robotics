@@ -1,0 +1,1 @@
+Obstaculo:d=8,o=6,b=200:a,p,a,p,a

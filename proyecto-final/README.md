@@ -1,24 +1,26 @@
 # Proyecto final: robot ROBOT-02
 
-Auto robot controlado con Node-RED sobre una Raspberry Pi 3, con comunicación por MQTT (Mosquitto). Se maneja con un joystick de PS4, frena solo ante obstáculos (sensor ultrasónico), tiene un modo automático de esquive, cambia de modo con un aplauso y se habilita con una llave RFID. Un dashboard web muestra la distancia y el estado.
+Auto robot controlado con Node-RED sobre una Raspberry Pi 3, con comunicación por MQTT (Mosquitto). Se maneja con un joystick de PS4, frena solo ante obstáculos (sensor ultrasónico), tiene un modo automático de esquive y cambia de modo con un aplauso. Un dashboard web muestra la distancia y el estado.
 
 ## Contenido
 
+- `informe-final-robot-02.pdf`: informe final entregado.
 - `flujo-final.json`: flujo de Node-RED (se importa desde *Menú → Importar*).
-- `img/`: capturas de cada grupo del flujo y del dashboard.
+- `codigo/`: programas que corren en la Raspberry fuera de Node-RED.
+  - `buzzer.js` y las melodías de `tonos/`: hacen sonar el buzzer.
+  - `aplauso.py` y `aplauso.service`: detectan los aplausos con el micrófono y los publican por MQTT.
+- `img/`: diagrama de arquitectura y capturas de cada grupo del flujo y del dashboard.
 
-## Nota
+## Cómo se usa en la Raspberry
 
-Esta carpeta incluye solo el flujo de Node-RED y capturas como referencia. El robot también usaba programas que no están en el repositorio:
+El flujo espera los archivos en estas rutas:
 
-- `buzzer.js` y las melodías de `tonos/`: hacen sonar el buzzer.
-- `aplauso.py`: detecta los aplausos con el micrófono.
-- `rfid.py`: lee la tarjeta de la llave RFID.
-- El script de la PC que publica el estado del joystick por MQTT.
+- `/home/pi/buzzer.js`
+- `/home/pi/tonos/` (las melodías)
+- `/home/pi/aplauso.py`, que corre como servicio con `aplauso.service`.
 
-Por eso, el flujo no funciona por sí solo si se importa en otra Raspberry.
-
-Para abrirlo en Node-RED se necesitan:
+Además se necesitan:
 
 - Los nodos `node-red-node-pi-gpio`, `node-red-node-pisrf` y `@flowfuse/node-red-dashboard`.
 - Un broker MQTT (Mosquitto) en `localhost:1883`.
+- El script de la PC que publica el estado del joystick por MQTT, que no está en el repositorio.
